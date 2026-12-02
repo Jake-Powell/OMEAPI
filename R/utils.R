@@ -93,6 +93,8 @@ flatten_df <- function(df){
 #' @return survey in the wide format.
 #' @noRd
 #'
+#' @keywords internal
+#'
 #' @examplesIf FALSE
 #' survey = cs_surveys_responses(id = 'ENTER_ID_HERE', output_type = 'original' )
 #' survey_wide = survey_response_to_wide(survey)

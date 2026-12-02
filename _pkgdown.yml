@@ -1,4 +1,5 @@
 url: https://jake-powell.github.io/OMEAPI/
+
 template:
   bootstrap: 5
   light-switch: true
@@ -17,7 +18,6 @@ reference:
   contents:
   - cs_schools
   - cs_surveys
-  - cs_surveys_responses
   - cs_parents
   - cs_academic_years
   - cs_school_years
@@ -34,5 +34,4 @@ reference:
 - title: Misc
   contents:
   - get_query
-  - survey_response_to_wide
   - flatten_df
