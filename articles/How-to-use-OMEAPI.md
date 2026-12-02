@@ -1,6 +1,7 @@
 # Introduction to OMEAPI
 
 ``` r
+
 library(OMEAPI)
 ```
 
@@ -18,6 +19,7 @@ locally. Once you store this key, the functions in OMEAPI will always
 default to using this key.
 
 ``` r
+
 OMEAPI::cs_use_token()
 ```
 

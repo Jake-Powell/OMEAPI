@@ -1,7 +1,6 @@
 # Query meta-information endpoints
 
-A collection of functions to query "meta-information" from the Cohort
-Studies API.
+A collection of functions to query "meta-information" from DOME.
 
 ## Usage
 
@@ -25,7 +24,7 @@ cs_school_types(token = NULL)
 
 - token:
 
-  API token
+  API bearer token used for authentication.
 
 ## Value
 
@@ -33,8 +32,7 @@ Query result in a data frame.
 
 ## Details
 
-Query specific meta-information endpoints of the Cohort Studies
-database, in particular:
+Query specific meta-information endpoints of DOME, in particular:
 
 - cs_academic_years(): queries /api/Public/academic-years endpoint.
 
@@ -59,9 +57,7 @@ to query specific endpoints.
 
 ``` r
 if (FALSE) {
-# Setup API token
-set_token('ENTER_TOKEN_HERE')
-
+# The following will work is API token is setup via cs_use_token().
 # Query each endpoint
 academic_years = cs_academic_years()
 school_years = cs_school_years()

@@ -10,6 +10,7 @@ token to use. For information to obtain an API key please contact
 # Installation
 
 ``` r
+
 remotes::install_github("Jake-Powell/OMEAPI")
 ```
 
@@ -18,10 +19,10 @@ remotes::install_github("Jake-Powell/OMEAPI")
 # Example
 
 For the example below to work you will need an API token which you can
-set with
-[`set_token()`](https://jake-powell.github.io/OMEAPI/reference/set_token.md).
+set with `set_token()`.
 
 ``` r
+
 library(OMEAPI)
 
 # Get all surveys

@@ -1,43 +1,73 @@
-# General function for querying API endpoints
+# Query an API endpoint with automatic pagination
 
-General function for querying API endpoints
+Queries an API endpoint using bearer token authentication, automatically
+retrieving and combining paginated responses into a single data frame.
 
 ## Usage
 
 ``` r
-get_query(url_path, filter = "", token = "", verbose = F)
+get_query(
+  url_path,
+  filter = "",
+  token = "",
+  verbose = FALSE,
+  pageSize = 1000,
+  n = 0
+)
 ```
 
 ## Arguments
 
 - url_path:
 
-  API endpoint
+  Character string specifying the API endpoint URL.
 
 - filter:
 
-  Addition objects to pass via include.
+  Additional query parameters to append to the URL, prefixed with \`&\`.
+  Defaults to an empty string.
 
 - token:
 
-  API token
+  API bearer token used for authentication.
 
 - verbose:
 
-  Flag (TRUE/FALSE) for console printing (used when there is
-  pagination).
+  Logical indicating whether to display a progress bar. Defaults to
+  \`FALSE\`.
+
+- pageSize:
+
+  Positive integer specifying the maximum number of records requested
+  per page. Defaults to \`1000\`.
+
+- n:
+
+  Non-negative integer specifying the maximum number of records to
+  retrieve. Defaults to \`0\`, which retrieves all available records.
 
 ## Value
 
-data frame of pulled information
+A data frame containing the retrieved API records.
 
 ## Details
 
-This function queries an API endpoint given by \`url_path\`. If the
-endpoint takes arguements these can be passed via the \`filter\` input
-which concatenates the endpoint with the value supplied by \`filter.\` A
-bearer token is passed using the token input.
+The function handles pagination automatically using the \`pageNumber\`,
+\`pageSize\` and \`hasNextPage\` API parameters and response fields.
+JSON responses are parsed and flattened where possible, with records
+from individual pages combined into a single data frame.
 
-Note that this function assumes the API has pagination (adds
-"?pageNumber=") and will loop over all available pages and rbind the
-result into a single data frame.
+If \`n\` is specified, the page size is adjusted where necessary to
+limit the total number of records retrieved.
+
+## Examples
+
+``` r
+if (FALSE) {
+# Retrieve all available records
+get_query(
+  url_path = "https://api.example.com/students",
+  token = "API_TOKEN"
+)
+}
+```
