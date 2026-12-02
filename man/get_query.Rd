@@ -43,8 +43,9 @@ The function handles pagination automatically using the \code{pageNumber},
 JSON responses are parsed and flattened where possible, with records
 from individual pages combined into a single data frame.
 
-If \code{n} is specified, the page size is adjusted where necessary to
-limit the total number of records retrieved.
+If \code{n} is greater than zero, the page size is limited to the smaller
+of \code{pageSize} and \code{n} and remains consistent across all requests.
+Any excess records retrieved from the final page are removed.
 }
 \examples{
 \dontshow{if (FALSE) withAutoprint(\{ # examplesIf}

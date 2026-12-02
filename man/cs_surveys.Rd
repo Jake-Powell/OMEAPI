@@ -16,6 +16,7 @@ cs_surveys_responses(
   schoolIds = "",
   classIds = "",
   output_type = "wide",
+  n = 0,
   verbose = F,
   ...
 )
@@ -42,11 +43,14 @@ the survey if \code{id} is not supplied.}
 \item{output_type}{Format of the returned survey responses. Accepted
 values are \code{"original"}, \code{"long"} and \code{"wide"} (default).}
 
+\item{n}{Non-negative integer specifying the maximum number of records
+to retrieve. Defaults to \code{0}, which retrieves all available records.}
+
 \item{verbose}{Logical indicating whether to display a progress bar.
 Defaults to \code{FALSE}.}
 
 \item{...}{Additional arguments passed to \code{\link[=get_query]{get_query()}}, such as
-\code{pageSize} and \code{n}.}
+\code{pageSize}.}
 }
 \value{
 A data frame containing the retrieved survey information

@@ -23,8 +23,9 @@
 #' JSON responses are parsed and flattened where possible, with records
 #' from individual pages combined into a single data frame.
 #'
-#' If `n` is specified, the page size is adjusted where necessary to
-#' limit the total number of records retrieved.
+#' If `n` is greater than zero, the page size is limited to the smaller
+#' of `pageSize` and `n` and remains consistent across all requests.
+#' Any excess records retrieved from the final page are removed.
 #'
 #' @examplesIf FALSE
 #' # Retrieve all available records
@@ -63,14 +64,14 @@ get_query <- function(url_path, filter = '', token = '',
     on.exit(cli::cli_progress_done(), add = TRUE)
   }
 
-  repeat {
+  # Maintain a consistent page size across all requests
+  current_pageSize = if (n == 0) {
+    pageSize
+  } else {
+    min(pageSize, n)
+  }
 
-    # Request only the remaining records if n is specified
-    current_pageSize = if (n == 0) {
-      pageSize
-    } else {
-      min(pageSize, n - records_pulled)
-    }
+  repeat {
 
     url_use = paste0(
       url_path, sym,
@@ -341,8 +342,10 @@ cs_schools <- function(token = NULL, id = NA, include = NA, flatten = F, ...){
 #' @param classIds Vector of class IDs to filter responses by.
 #' @param output_type Format of the returned survey responses. Accepted
 #'   values are `"original"`, `"long"` and `"wide"` (default).
+#' @param n Non-negative integer specifying the maximum number of records
+#'   to retrieve. Defaults to `0`, which retrieves all available records.
 #' @param ... Additional arguments passed to [get_query()], such as
-#'   `pageSize` and `n`.
+#'   `pageSize`.
 #'
 #' @return A data frame containing the retrieved survey information
 #'   or survey responses.
@@ -449,6 +452,7 @@ cs_surveys_responses <- function(token = NULL,
                                  schoolIds = '',
                                  classIds = '',
                                  output_type = 'wide',
+                                 n = 0,
                                  verbose = F, ...){
   if(is.na(id) & is.na(name)) stop('Require id or name!')
   if(!output_type %in% c("original", "long", "wide")){
@@ -469,7 +473,7 @@ cs_surveys_responses <- function(token = NULL,
   url_use = paste0(url_use, '&classIds=', paste0(classIds, collapse = ','))
 
 
-  raw = get_query(url_use, token = check_token(token), verbose = verbose,...)
+  raw = get_query(url_use, token = check_token(token), verbose = verbose,n=n, ...)
   if(output_type == 'original') return(raw)
 
   if(!'responses' %in% names(raw)){
