@@ -30,17 +30,17 @@ cs_surveys_responses(
 
 - id:
 
-  Survey ID in DOME. If \`NA\`, all surveys are pulled when using
-  \`cs_surveys()\`.
+  Survey ID in DOME. If `NA`, all surveys are pulled when using
+  `cs_surveys()`.
 
 - cohortId:
 
-  Cohort ID in DOME. If \`NA\`, no cohort filter is applied.
+  Cohort ID in DOME. If `NA`, no cohort filter is applied.
 
 - name:
 
   Survey name in DOME (case-insensitive). Used to identify the survey if
-  \`id\` is not supplied.
+  `id` is not supplied.
 
 - respondentIds:
 
@@ -61,17 +61,18 @@ cs_surveys_responses(
 - output_type:
 
   Format of the returned survey responses. Accepted values are
-  \`"original"\`, \`"long"\` and \`"wide"\` (default).
+  `"original"`, `"long"` and `"wide"` (default).
 
 - verbose:
 
   Logical indicating whether to display a progress bar. Defaults to
-  \`FALSE\`.
+  `FALSE`.
 
 - ...:
 
-  Additional arguments passed to \[get_query()\], such as \`pageSize\`
-  and \`n\`.
+  Additional arguments passed to
+  [`get_query()`](https://jake-powell.github.io/OMEAPI/reference/get_query.md),
+  such as `pageSize` and `n`.
 
 ## Value
 
@@ -80,29 +81,28 @@ responses.
 
 ## Details
 
-\`cs_surveys()\` queries the \`/api/Public/surveys\` and
-\`/api/Public/surveys/id\` endpoints. Surveys can also be filtered by
-cohort using the \`cohortId\` parameter.
+`cs_surveys()` queries the `/api/Public/surveys` and
+`/api/Public/surveys/{id}` endpoints. Surveys can also be filtered by
+cohort using the `cohortId` parameter.
 
-\`cs_surveys_responses()\` queries the
-\`/api/Public/surveys/id/responses\` endpoint. Either the survey \`id\`
-or \`name\` must be supplied. If both are supplied, \`id\` takes
-precedence.
+`cs_surveys_responses()` queries the
+`/api/Public/surveys/{id}/responses` endpoint. Either the survey `id` or
+`name` must be supplied. If both are supplied, `id` takes precedence.
 
 Survey responses can be filtered by respondent, teacher, school and/or
 class IDs. Multiple IDs can be supplied as a vector. By default, no
 filters are applied.
 
 Survey responses can be returned in three formats by setting
-\`output_type\`:
+`output_type`:
 
-- \`"original"\`: Retains the original nested structure of the data
+- `"original"`: Retains the original nested structure of the data
   returned from the API.
 
-- \`"long"\`: Unnests survey responses such that each row represents a
+- `"long"`: Unnests survey responses such that each row represents a
   response to an individual question.
 
-- \`"wide"\`: Converts survey responses such that each row represents a
+- `"wide"`: Converts survey responses such that each row represents a
   respondent and each question is a separate column.
 
 If the selected survey has no responses, the original data frame is
@@ -110,7 +110,8 @@ returned, with a warning if long or wide format was requested.
 
 ## See also
 
-\[get_query()\], \[survey_response_to_wide()\], \[cs_use_token()\]
+[`get_query()`](https://jake-powell.github.io/OMEAPI/reference/get_query.md),
+[`cs_use_token()`](https://jake-powell.github.io/OMEAPI/reference/cs_use_token.md)
 
 ## Examples
 

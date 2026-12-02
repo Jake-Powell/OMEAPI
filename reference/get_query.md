@@ -24,7 +24,7 @@ get_query(
 
 - filter:
 
-  Additional query parameters to append to the URL, prefixed with \`&\`.
+  Additional query parameters to append to the URL, prefixed with `&`.
   Defaults to an empty string.
 
 - token:
@@ -34,17 +34,17 @@ get_query(
 - verbose:
 
   Logical indicating whether to display a progress bar. Defaults to
-  \`FALSE\`.
+  `FALSE`.
 
 - pageSize:
 
   Positive integer specifying the maximum number of records requested
-  per page. Defaults to \`1000\`.
+  per page. Defaults to `1000`.
 
 - n:
 
   Non-negative integer specifying the maximum number of records to
-  retrieve. Defaults to \`0\`, which retrieves all available records.
+  retrieve. Defaults to `0`, which retrieves all available records.
 
 ## Value
 
@@ -52,13 +52,13 @@ A data frame containing the retrieved API records.
 
 ## Details
 
-The function handles pagination automatically using the \`pageNumber\`,
-\`pageSize\` and \`hasNextPage\` API parameters and response fields.
-JSON responses are parsed and flattened where possible, with records
-from individual pages combined into a single data frame.
+The function handles pagination automatically using the `pageNumber`,
+`pageSize` and `hasNextPage` API parameters and response fields. JSON
+responses are parsed and flattened where possible, with records from
+individual pages combined into a single data frame.
 
-If \`n\` is specified, the page size is adjusted where necessary to
-limit the total number of records retrieved.
+If `n` is specified, the page size is adjusted where necessary to limit
+the total number of records retrieved.
 
 ## Examples
 

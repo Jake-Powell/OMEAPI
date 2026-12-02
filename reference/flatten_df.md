@@ -24,12 +24,13 @@ all nested elements can be successfully unnested.
 ## Details
 
 The function identifies list-columns within the supplied data frame and
-processes each using \`convert_list_element_to_df()\` and
-\`tidyr::unnest()\`. This process is repeated until all nested
-list-columns have been flattened.
+processes each using `convert_list_element_to_df()` and
+[`tidyr::unnest()`](https://tidyr.tidyverse.org/reference/unnest.html).
+This process is repeated until all nested list-columns have been
+flattened.
 
 Column names generated during unnesting are prefixed with the parent
-column name, separated by a double underscore (\`\_\_\`). Empty list
+column name, separated by a double underscore (`__`). Empty list
 elements are retained, with missing values introduced where required.
 
 Note that unnesting list-columns containing multiple rows may increase
@@ -39,7 +40,7 @@ combinations of their elements.
 
 ## See also
 
-\[tidyr::unnest()\]
+[`tidyr::unnest()`](https://tidyr.tidyverse.org/reference/unnest.html)
 
 ## Examples
 

@@ -70,16 +70,16 @@ list-columns.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A flattened data frame or tibble containing no list-columns,
-  provided all nested elements can be successfully unnested.</p>
+provided all nested elements can be successfully unnested.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The function identifies list-columns within the supplied data frame
-and processes each using `convert_list_element_to_df()` and
-`tidyr::unnest()`. This process is repeated until all nested
+and processes each using <code>convert_list_element_to_df()</code> and
+<code><a href="https://tidyr.tidyverse.org/reference/unnest.html" class="external-link">tidyr::unnest()</a></code>. This process is repeated until all nested
 list-columns have been flattened.</p>
 <p>Column names generated during unnesting are prefixed with the parent
-column name, separated by a double underscore (`__`). Empty list
+column name, separated by a double underscore (<code>__</code>). Empty list
 elements are retained, with missing values introduced where required.</p>
 <p>Note that unnesting list-columns containing multiple rows may increase
 the number of rows in the resulting data frame. Where multiple
@@ -88,7 +88,7 @@ combinations of their elements.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p>[tidyr::unnest()]</p></div>
+    <div class="dont-index"><p><code><a href="https://tidyr.tidyverse.org/reference/unnest.html" class="external-link">tidyr::unnest()</a></code></p></div>
     </div>
 
     <div class="section level2">

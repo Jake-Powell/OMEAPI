@@ -77,17 +77,17 @@ from DOME.</p>
 
 
 <dt id="arg-id">id<a class="anchor" aria-label="anchor" href="#arg-id"></a></dt>
-<dd><p>Survey ID in DOME. If `NA`, all surveys are pulled when
-using `cs_surveys()`.</p></dd>
+<dd><p>Survey ID in DOME. If <code>NA</code>, all surveys are pulled when
+using <code>cs_surveys()</code>.</p></dd>
 
 
 <dt id="arg-cohortid">cohortId<a class="anchor" aria-label="anchor" href="#arg-cohortid"></a></dt>
-<dd><p>Cohort ID in DOME. If `NA`, no cohort filter is applied.</p></dd>
+<dd><p>Cohort ID in DOME. If <code>NA</code>, no cohort filter is applied.</p></dd>
 
 
 <dt id="arg-name">name<a class="anchor" aria-label="anchor" href="#arg-name"></a></dt>
 <dd><p>Survey name in DOME (case-insensitive). Used to identify
-the survey if `id` is not supplied.</p></dd>
+the survey if <code>id</code> is not supplied.</p></dd>
 
 
 <dt id="arg-respondentids">respondentIds<a class="anchor" aria-label="anchor" href="#arg-respondentids"></a></dt>
@@ -108,49 +108,49 @@ the survey if `id` is not supplied.</p></dd>
 
 <dt id="arg-output-type">output_type<a class="anchor" aria-label="anchor" href="#arg-output-type"></a></dt>
 <dd><p>Format of the returned survey responses. Accepted
-values are `"original"`, `"long"` and `"wide"` (default).</p></dd>
+values are <code>"original"</code>, <code>"long"</code> and <code>"wide"</code> (default).</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Logical indicating whether to display a progress bar.
-Defaults to `FALSE`.</p></dd>
+Defaults to <code>FALSE</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Additional arguments passed to [get_query()], such as
-`pageSize` and `n`.</p></dd>
+<dd><p>Additional arguments passed to <code><a href="get_query.html">get_query()</a></code>, such as
+<code>pageSize</code> and <code>n</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A data frame containing the retrieved survey information
-  or survey responses.</p>
+or survey responses.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>`cs_surveys()` queries the `/api/Public/surveys` and
-`/api/Public/surveys/id` endpoints. Surveys can also be filtered
-by cohort using the `cohortId` parameter.</p>
-<p>`cs_surveys_responses()` queries the
-`/api/Public/surveys/id/responses` endpoint. Either the survey
-`id` or `name` must be supplied. If both are supplied, `id` takes
+    <p><code>cs_surveys()</code> queries the <code>/api/Public/surveys</code> and
+<code>/api/Public/surveys/{id}</code> endpoints. Surveys can also be filtered
+by cohort using the <code>cohortId</code> parameter.</p>
+<p><code>cs_surveys_responses()</code> queries the
+<code>/api/Public/surveys/{id}/responses</code> endpoint. Either the survey
+<code>id</code> or <code>name</code> must be supplied. If both are supplied, <code>id</code> takes
 precedence.</p>
 <p>Survey responses can be filtered by respondent, teacher, school
 and/or class IDs. Multiple IDs can be supplied as a vector.
 By default, no filters are applied.</p>
 <p>Survey responses can be returned in three formats by setting
-`output_type`:</p><ul><li><p>`"original"`: Retains the original nested structure of the
-    data returned from the API.</p></li>
-<li><p>`"long"`: Unnests survey responses such that each row
-    represents a response to an individual question.</p></li>
-<li><p>`"wide"`: Converts survey responses such that each row
-    represents a respondent and each question is a separate column.</p></li>
+<code>output_type</code>:</p><ul><li><p><code>"original"</code>: Retains the original nested structure of the
+data returned from the API.</p></li>
+<li><p><code>"long"</code>: Unnests survey responses such that each row
+represents a response to an individual question.</p></li>
+<li><p><code>"wide"</code>: Converts survey responses such that each row
+represents a respondent and each question is a separate column.</p></li>
 </ul><p>If the selected survey has no responses, the original data frame
 is returned, with a warning if long or wide format was requested.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p>[get_query()], [survey_response_to_wide()], [cs_use_token()]</p></div>
+    <div class="dont-index"><p><code><a href="get_query.html">get_query()</a></code>, <code><a href="cs_use_token.html">cs_use_token()</a></code></p></div>
     </div>
 
     <div class="section level2">

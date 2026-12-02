@@ -72,7 +72,7 @@ retrieving and combining paginated responses into a single data frame.</p>
 
 <dt id="arg-filter">filter<a class="anchor" aria-label="anchor" href="#arg-filter"></a></dt>
 <dd><p>Additional query parameters to append to the URL,
-prefixed with `&amp;`. Defaults to an empty string.</p></dd>
+prefixed with <code>&amp;</code>. Defaults to an empty string.</p></dd>
 
 
 <dt id="arg-token">token<a class="anchor" aria-label="anchor" href="#arg-token"></a></dt>
@@ -81,17 +81,17 @@ prefixed with `&amp;`. Defaults to an empty string.</p></dd>
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Logical indicating whether to display a progress bar.
-Defaults to `FALSE`.</p></dd>
+Defaults to <code>FALSE</code>.</p></dd>
 
 
 <dt id="arg-pagesize">pageSize<a class="anchor" aria-label="anchor" href="#arg-pagesize"></a></dt>
 <dd><p>Positive integer specifying the maximum number of
-records requested per page. Defaults to `1000`.</p></dd>
+records requested per page. Defaults to <code>1000</code>.</p></dd>
 
 
 <dt id="arg-n">n<a class="anchor" aria-label="anchor" href="#arg-n"></a></dt>
 <dd><p>Non-negative integer specifying the maximum number of records
-to retrieve. Defaults to `0`, which retrieves all available records.</p></dd>
+to retrieve. Defaults to <code>0</code>, which retrieves all available records.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -100,11 +100,11 @@ to retrieve. Defaults to `0`, which retrieves all available records.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The function handles pagination automatically using the `pageNumber`,
-`pageSize` and `hasNextPage` API parameters and response fields.
+    <p>The function handles pagination automatically using the <code>pageNumber</code>,
+<code>pageSize</code> and <code>hasNextPage</code> API parameters and response fields.
 JSON responses are parsed and flattened where possible, with records
 from individual pages combined into a single data frame.</p>
-<p>If `n` is specified, the page size is adjusted where necessary to
+<p>If <code>n</code> is specified, the page size is adjusted where necessary to
 limit the total number of records retrieved.</p>
     </div>
 

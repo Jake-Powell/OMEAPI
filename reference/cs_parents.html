@@ -61,37 +61,37 @@
 
 
 <dt id="arg-id">id<a class="anchor" aria-label="anchor" href="#arg-id"></a></dt>
-<dd><p>Parent ID in DOME. If `NA` (default), all parents are pulled.</p></dd>
+<dd><p>Parent ID in DOME. If <code>NA</code> (default), all parents are pulled.</p></dd>
 
 
 <dt id="arg-flatten">flatten<a class="anchor" aria-label="anchor" href="#arg-flatten"></a></dt>
 <dd><p>Logical indicating whether to flatten nested data frames
-and list-columns. Defaults to `FALSE`.</p></dd>
+and list-columns. Defaults to <code>FALSE</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Additional arguments passed to [get_query()], such as
-`verbose`, `pageSize` and `n`.</p></dd>
+<dd><p>Additional arguments passed to <code><a href="get_query.html">get_query()</a></code>, such as
+<code>verbose</code>, <code>pageSize</code> and <code>n</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A data frame containing the retrieved parent information,
-  which may contain nested data frames and list-columns if
-  `flatten = FALSE`.</p>
+which may contain nested data frames and list-columns if
+<code>flatten = FALSE</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Queries the `/api/Public/parents` and `/api/Public/parents/id`
+    <p>Queries the <code>/api/Public/parents</code> and <code>/api/Public/parents/{id}</code>
 endpoints.</p>
 <p>By default, the returned data frame retains the nested structure
-of the data returned from the API. Setting `flatten = TRUE` removes
-this nested structure using [flatten_df()], which may increase the
+of the data returned from the API. Setting <code>flatten = TRUE</code> removes
+this nested structure using <code><a href="flatten_df.html">flatten_df()</a></code>, which may increase the
 number of rows in the returned data frame.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p>[get_query()], [flatten_df()], [cs_use_token()]</p></div>
+    <div class="dont-index"><p><code><a href="get_query.html">get_query()</a></code>, <code><a href="flatten_df.html">flatten_df()</a></code>, <code><a href="cs_use_token.html">cs_use_token()</a></code></p></div>
     </div>
 
     <div class="section level2">
