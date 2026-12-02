@@ -25,16 +25,16 @@ cs_cohorts(token = NULL)
 cs_school_types(token = NULL)
 }
 \arguments{
-\item{token}{API bearer token.}
+\item{token}{API bearer token used for authentication.}
 }
 \value{
 Query result in a data frame.
 }
 \description{
-A collection of functions to query "meta-information" from the Cohort Studies API.
+A collection of functions to query "meta-information" from DOME.
 }
 \details{
-Query specific meta-information endpoints of the Cohort Studies database, in particular:
+Query specific meta-information endpoints of DOME, in particular:
 
 \itemize{
 \item cs_academic_years(): queries /api/Public/academic-years endpoint.
@@ -50,9 +50,7 @@ Each function uses \code{\link[=get_query]{get_query()}}  to query specific endp
 }
 \examples{
 \dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-# Setup API token
-set_token('ENTER_TOKEN_HERE')
-
+# The following will work is API token is setup via cs_use_token().
 # Query each endpoint
 academic_years = cs_academic_years()
 school_years = cs_school_years()

@@ -1,14 +1,38 @@
-
-#' General function for querying API endpoints
+#' Query an API endpoint with automatic pagination
 #'
-#' @param url_path API endpoint.
-#' @param filter Additional query parameters.
-#' @param token API bearer token.
-#' @param verbose Show pagination progress.
-#' @param pageSize Maximum number of records per page.
-#' @param n Total number of records to retrieve. 0 retrieves all.
+#' @description
+#' Queries an API endpoint using bearer token authentication, automatically
+#' retrieving and combining paginated responses into a single data frame.
 #'
-#' @return Data frame of pulled information.
+#' @param url_path Character string specifying the API endpoint URL.
+#' @param filter Additional query parameters to append to the URL,
+#'   prefixed with `&`. Defaults to an empty string.
+#' @param token API bearer token used for authentication.
+#' @param verbose Logical indicating whether to display a progress bar.
+#'   Defaults to `FALSE`.
+#' @param pageSize Positive integer specifying the maximum number of
+#'   records requested per page. Defaults to `1000`.
+#' @param n Non-negative integer specifying the maximum number of records
+#'   to retrieve. Defaults to `0`, which retrieves all available records.
+#'
+#' @return A data frame containing the retrieved API records.
+#'
+#' @details
+#' The function handles pagination automatically using the `pageNumber`,
+#' `pageSize` and `hasNextPage` API parameters and response fields.
+#' JSON responses are parsed and flattened where possible, with records
+#' from individual pages combined into a single data frame.
+#'
+#' If `n` is specified, the page size is adjusted where necessary to
+#' limit the total number of records retrieved.
+#'
+#' @examplesIf FALSE
+#' # Retrieve all available records
+#' get_query(
+#'   url_path = "https://api.example.com/students",
+#'   token = "API_TOKEN"
+#' )
+#'
 #' @export
 get_query <- function(url_path, filter = '', token = '',
                       verbose = FALSE, pageSize = 1000, n = 0) {
@@ -129,7 +153,7 @@ cs_url <- function(){
 #' Query meta-information endpoints
 #'
 #' @description
-#' A collection of functions to query "meta-information" from the Cohort Studies API.
+#' A collection of functions to query "meta-information" from DOME.
 #'
 #' @inheritParams get_query
 #'
@@ -137,7 +161,7 @@ cs_url <- function(){
 #' @export
 #'
 #' @details
-#' Query specific meta-information endpoints of the Cohort Studies database, in particular:
+#' Query specific meta-information endpoints of DOME, in particular:
 #'
 #' \itemize{
 #' \item cs_academic_years(): queries /api/Public/academic-years endpoint.
@@ -152,9 +176,8 @@ cs_url <- function(){
 #' Each function uses \code{\link[=get_query]{get_query()}}  to query specific endpoints.
 #'
 #' @examplesIf FALSE
-#' # Setup API token
-#' set_token('ENTER_TOKEN_HERE')
-#'
+#' # The following will work is API token is setup via cs_use_token().
+
 #' # Query each endpoint
 #' academic_years = cs_academic_years()
 #' school_years = cs_school_years()
@@ -222,26 +245,39 @@ cs_endpoint <- function(token = NULL, endpoint = ''){
 #' Query school endpoints
 #'
 #' @description
-#' A functions to query school-related information from the Cohort Studies API.
+#' Queries school-related information from DOME, with options to include
+#' associated classes, students and teachers.
 #'
 #' @inheritParams get_query
-#' @param include Character vector or objects to include. Accepted values are: 'class', 'student', 'teacher'.
-#' @param id school ID in CS database. If NA, all schools are pulled.
-#' @param flatten a flag (TRUE/FALSE) for whether we convert to a flat data.frame.
-#' @param ... variables passed to \code{\link[=get_query]{get_query()}}.
-#' @return data.frame of pulled information
+#' @param include Character vector specifying related objects to include.
+#'   Accepted values are `"class"`, `"student"` and `"teacher"`.
+#' @param id School ID in DOME. If `NA` (default), all schools are queried.
+#' @param flatten Logical indicating whether to flatten nested data frames
+#'   and list-columns. Defaults to `FALSE`.
+#' @param ... Additional arguments passed to [get_query()], such as
+#'   `verbose`, `pageSize` and `n`.
+#'
+#' @return A data frame containing the retrieved school information
 #' @export
 #'
 #' @details
-#' Queries /api/Public/schools and /api/Public/schools/\{id\} endpoints.
+#' Queries the `/api/Public/schools` and `/api/Public/schools/{id}`
+#' endpoints.
 #'
-#' Note that schools are structured such that classes are nested within schools and teachers/students are nested within classes. Therefore, to include "student" and/or "teacher" we must also have "class" as an include parameter.
+#' Schools are structured such that classes are nested within schools,
+#' and students and teachers are nested within classes. Therefore,
+#' to include `"student"` and/or `"teacher"`, `"class"` must also be
+#' specified in the `include` parameter.
 #'
-#' By default the returned data.frame can have nested data.frames (within student, etc). By switching `flatten = T` the returned data frame can be flattened (converted to long format) to remove this nested structure.
+#' By default, the returned data frame retains this nested structure.
+#' Setting `flatten = TRUE` removes the nested structure using
+#' [flatten_df()]. This may increase the number of rows and produce
+#' multiple student-teacher combinations within each class.
+#'
+#' @seealso [get_query()], [flatten_df()], [cs_use_token()]
 #'
 #' @examplesIf FALSE
-#' # Setup API token
-#' set_token('ENTER_TOKEN_HERE')
+#' # The following will work is API token is setup via cs_use_token().
 #'
 #' # Query all schools.
 #' schools = cs_schools()
@@ -254,11 +290,11 @@ cs_endpoint <- function(token = NULL, endpoint = ''){
 #' schools_with_details = cs_schools(include = c('student'))
 #'
 #' # Query a single school
-#' estab_number = schools$establishmentNumber[1] |> as.numeric()
-#' school = cs_schools(id = estab_number,  include = c('class', 'student', 'teacher'))
+#' id = schools[[1]][1]
+#' school = cs_schools(id = id,  include = c('class', 'student', 'teacher'))
 #'
 #' # Query a single school where we flattern the student/teacher information.
-#' school_flat = cs_schools(id = estab_number,
+#' school_flat = cs_schools(id = id,
 #'   include = c('class', 'student', 'teacher'),
 #'    flatten = T)
 #'
@@ -289,21 +325,104 @@ cs_schools <- function(token = NULL, id = NA, include = NA, flatten = F, ...){
 
 #' Query survey endpoints
 #'
-#' @param token token
-#' @param id survey ID in DOME. If NA, all surveys are pulled.
-#' @param name survey name in DOME.
-#' @param output_type output_type
-#' @param verbose verbose
-#' @param cohortId verbose
-#' @param respondentIds verbose
-#' @param teacherIds verbose
-#' @param schoolIds verbose
-#' @param classIds verbose
-#' @param ... verbose
+#' @description
+#' Functions to query survey-related information and survey responses
+#' from DOME.
 #'
-#' @return data.frame of pulled information
+#' @inheritParams get_query
+#' @param id Survey ID in DOME. If `NA`, all surveys are pulled when
+#'   using `cs_surveys()`.
+#' @param name Survey name in DOME (case-insensitive). Used to identify
+#'   the survey if `id` is not supplied.
+#' @param cohortId Cohort ID in DOME. If `NA`, no cohort filter is applied.
+#' @param respondentIds Vector of respondent IDs to filter responses by.
+#' @param teacherIds Vector of teacher IDs to filter responses by.
+#' @param schoolIds Vector of school IDs to filter responses by.
+#' @param classIds Vector of class IDs to filter responses by.
+#' @param output_type Format of the returned survey responses. Accepted
+#'   values are `"original"`, `"long"` and `"wide"` (default).
+#' @param ... Additional arguments passed to [get_query()], such as
+#'   `pageSize` and `n`.
+#'
+#' @return A data frame containing the retrieved survey information
+#'   or survey responses.
+#'
+#' @details
+#' `cs_surveys()` queries the `/api/Public/surveys` and
+#' `/api/Public/surveys/{id}` endpoints. Surveys can also be filtered
+#' by cohort using the `cohortId` parameter.
+#'
+#' `cs_surveys_responses()` queries the
+#' `/api/Public/surveys/{id}/responses` endpoint. Either the survey
+#' `id` or `name` must be supplied. If both are supplied, `id` takes
+#' precedence.
+#'
+#' Survey responses can be filtered by respondent, teacher, school
+#' and/or class IDs. Multiple IDs can be supplied as a vector.
+#' By default, no filters are applied.
+#'
+#' Survey responses can be returned in three formats by setting
+#' `output_type`:
+#' \itemize{
+#'   \item `"original"`: Retains the original nested structure of the
+#'     data returned from the API.
+#'   \item `"long"`: Unnests survey responses such that each row
+#'     represents a response to an individual question.
+#'   \item `"wide"`: Converts survey responses such that each row
+#'     represents a respondent and each question is a separate column.
+#' }
+#'
+#' If the selected survey has no responses, the original data frame
+#' is returned, with a warning if long or wide format was requested.
+#'
+#' @seealso [get_query()], [survey_response_to_wide()], [cs_use_token()]
+#'
+#' @examplesIf FALSE
+#' # The following examples assume an API token has been configured
+#' # using cs_use_token().
+#'
+#' # Query all surveys
+#' surveys = cs_surveys()
+#'
+#' # Query a single survey
+#' id = surveys$id[1]
+#' survey = cs_surveys(id = id)
+#'
+#' # Query surveys associated with a particular cohort
+#' surveys = cs_surveys(cohortId = 1)
+#'
+#' # Query survey responses using the survey ID
+#' responses = cs_surveys_responses(id = id)
+#'
+#' # Query survey responses using the survey name
+#' responses = cs_surveys_responses(name = "Example Survey")
+#'
+#' # Query survey responses in their original nested format
+#' responses_original = cs_surveys_responses(
+#'   id = id,
+#'   output_type = "original"
+#' )
+#'
+#' # Query survey responses in long format
+#' responses_long = cs_surveys_responses(
+#'   id = id,
+#'   output_type = "long"
+#' )
+#'
+#' # Query survey responses for particular schools
+#' responses = cs_surveys_responses(
+#'   id = id,
+#'   schoolIds = c(1, 2, 3)
+#' )
+#'
+#' # Query survey responses for particular classes
+#' responses = cs_surveys_responses(
+#'   id = id,
+#'   classIds = c(1, 2, 3),
+#'   verbose = TRUE
+#' )
+#'
 #' @export
-#'
 cs_surveys <- function(token = NULL, id = NA, cohortId = NA){
 
   url_use = paste0(cs_url(), 'surveys')
@@ -332,8 +451,11 @@ cs_surveys_responses <- function(token = NULL,
                                  output_type = 'wide',
                                  verbose = F, ...){
   if(is.na(id) & is.na(name)) stop('Require id or name!')
+  if(!output_type %in% c("original", "long", "wide")){
+    stop("Invalid `output_type` value!")
+  }
   if(is.na(id)){
-    all_surveys = cs_surveys()
+    all_surveys = cs_surveys(token = token)
     id = all_surveys$id[match(name |> tolower(), all_surveys$name |> tolower())] |> as.numeric()
     if(is.na(id)) stop('`name` does not correspond to a survey in DOME!')
   }
@@ -367,32 +489,54 @@ cs_surveys_responses <- function(token = NULL,
 
 }
 
-#' Query parents endpoints
+#' Query parent endpoints
 #'
 #' @description
-#' A functions to query parents from the Cohort Studies API.
+#' Queries parent-related information from DOME.
 #'
 #' @inheritParams get_query
-#' @param id parent ID
-#' @param flatten a flag (TRUE/FALSE) for whether we convert to a flat data.frame.
-#' @param ... variables passed to \code{\link[=get_query]{get_query()}}.
-#' @return data.frame of pulled information
-#' @export
+#' @param id Parent ID in DOME. If `NA` (default), all parents are pulled.
+#' @param flatten Logical indicating whether to flatten nested data frames
+#'   and list-columns. Defaults to `FALSE`.
+#' @param ... Additional arguments passed to [get_query()], such as
+#'   `verbose`, `pageSize` and `n`.
+#'
+#' @return A data frame containing the retrieved parent information,
+#'   which may contain nested data frames and list-columns if
+#'   `flatten = FALSE`.
 #'
 #' @details
-#' Queries /api/Public/parents and /api/Public/parents/\{id\} endpoints.
+#' Queries the `/api/Public/parents` and `/api/Public/parents/{id}`
+#' endpoints.
 #'
+#' By default, the returned data frame retains the nested structure
+#' of the data returned from the API. Setting `flatten = TRUE` removes
+#' this nested structure using [flatten_df()], which may increase the
+#' number of rows in the returned data frame.
 #'
-#' By default the returned data.frame can have nested data.frames (within student, etc). By switching `flatten = T` the returned data frame can be flattened (converted to long format) to remove this nested structure.
+#' @seealso [get_query()], [flatten_df()], [cs_use_token()]
 #'
 #' @examplesIf FALSE
-#' # Setup API token
-#' set_token('ENTER_TOKEN_HERE')
+#' # The following examples assume an API token has been configured
+#' # using cs_use_token().
 #'
-#' # Query all schools.
-#' schools = cs_parents()
+#' # Query all parents
+#' parents = cs_parents()
 #'
+#' # Query a single parent
+#' id = parents$id[1]
+#' parent = cs_parents(id = id)
 #'
+#' # Query all parents and flatten the returned data
+#' parents_flat = cs_parents(flatten = TRUE)
+#'
+#' # Query a single parent and flatten the returned data
+#' parent_flat = cs_parents(id = id, flatten = TRUE)
+#'
+#' # Query a maximum of 100 parents with progress reporting
+#' parents = cs_parents(n = 100, verbose = TRUE)
+#'
+#' @export
 cs_parents <- function(token = NULL, id = NA, flatten = F, ...){
 
   url_use = paste0(cs_url(), 'parents')

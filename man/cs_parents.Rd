@@ -2,38 +2,60 @@
 % Please edit documentation in R/pull_from_api.R
 \name{cs_parents}
 \alias{cs_parents}
-\title{Query parents endpoints}
+\title{Query parent endpoints}
 \usage{
 cs_parents(token = NULL, id = NA, flatten = F, ...)
 }
 \arguments{
-\item{token}{API bearer token.}
+\item{token}{API bearer token used for authentication.}
 
-\item{id}{parent ID}
+\item{id}{Parent ID in DOME. If `NA` (default), all parents are pulled.}
 
-\item{flatten}{a flag (TRUE/FALSE) for whether we convert to a flat data.frame.}
+\item{flatten}{Logical indicating whether to flatten nested data frames
+and list-columns. Defaults to `FALSE`.}
 
-\item{...}{variables passed to \code{\link[=get_query]{get_query()}}.}
+\item{...}{Additional arguments passed to [get_query()], such as
+`verbose`, `pageSize` and `n`.}
 }
 \value{
-data.frame of pulled information
+A data frame containing the retrieved parent information,
+  which may contain nested data frames and list-columns if
+  `flatten = FALSE`.
 }
 \description{
-A functions to query parents from the Cohort Studies API.
+Queries parent-related information from DOME.
 }
 \details{
-Queries /api/Public/parents and /api/Public/parents/\{id\} endpoints.
+Queries the `/api/Public/parents` and `/api/Public/parents/{id}`
+endpoints.
 
-
-By default the returned data.frame can have nested data.frames (within student, etc). By switching `flatten = T` the returned data frame can be flattened (converted to long format) to remove this nested structure.
+By default, the returned data frame retains the nested structure
+of the data returned from the API. Setting `flatten = TRUE` removes
+this nested structure using [flatten_df()], which may increase the
+number of rows in the returned data frame.
 }
 \examples{
 \dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-# Setup API token
-set_token('ENTER_TOKEN_HERE')
+# The following examples assume an API token has been configured
+# using cs_use_token().
 
-# Query all schools.
-schools = cs_parents()
+# Query all parents
+parents = cs_parents()
 
+# Query a single parent
+id = parents$id[1]
+parent = cs_parents(id = id)
+
+# Query all parents and flatten the returned data
+parents_flat = cs_parents(flatten = TRUE)
+
+# Query a single parent and flatten the returned data
+parent_flat = cs_parents(id = id, flatten = TRUE)
+
+# Query a maximum of 100 parents with progress reporting
+parents = cs_parents(n = 100, verbose = TRUE)
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+[get_query()], [flatten_df()], [cs_use_token()]
 }

@@ -25,8 +25,8 @@ that requires authentication. Obtaining a token requires contacting
 the OME team via email.
 }
 \details{
-After requesting access, you will receive an API token by email.
-Once received, the token should be stored in your \file{.Renviron}
+After requesting access, you will be able to retrieve your API token from DOME.
+Once retrieved, the token should be stored in your \file{.Renviron}
 file under the name \env{OME_CS_TOKEN} and R must be restarted for
 the change to take effect.
 }

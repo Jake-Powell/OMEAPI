@@ -2,7 +2,7 @@
 % Please edit documentation in R/pull_from_api.R
 \name{get_query}
 \alias{get_query}
-\title{General function for querying API endpoints}
+\title{Query an API endpoint with automatic pagination}
 \usage{
 get_query(
   url_path,
@@ -14,21 +14,44 @@ get_query(
 )
 }
 \arguments{
-\item{url_path}{API endpoint.}
+\item{url_path}{Character string specifying the API endpoint URL.}
 
-\item{filter}{Additional query parameters.}
+\item{filter}{Additional query parameters to append to the URL,
+prefixed with `&`. Defaults to an empty string.}
 
-\item{token}{API bearer token.}
+\item{token}{API bearer token used for authentication.}
 
-\item{verbose}{Show pagination progress.}
+\item{verbose}{Logical indicating whether to display a progress bar.
+Defaults to `FALSE`.}
 
-\item{pageSize}{Maximum number of records per page.}
+\item{pageSize}{Positive integer specifying the maximum number of
+records requested per page. Defaults to `1000`.}
 
-\item{n}{Total number of records to retrieve. 0 retrieves all.}
+\item{n}{Non-negative integer specifying the maximum number of records
+to retrieve. Defaults to `0`, which retrieves all available records.}
 }
 \value{
-Data frame of pulled information.
+A data frame containing the retrieved API records.
 }
 \description{
-General function for querying API endpoints
+Queries an API endpoint using bearer token authentication, automatically
+retrieving and combining paginated responses into a single data frame.
+}
+\details{
+The function handles pagination automatically using the `pageNumber`,
+`pageSize` and `hasNextPage` API parameters and response fields.
+JSON responses are parsed and flattened where possible, with records
+from individual pages combined into a single data frame.
+
+If `n` is specified, the page size is adjusted where necessary to
+limit the total number of records retrieved.
+}
+\examples{
+\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+# Retrieve all available records
+get_query(
+  url_path = "https://api.example.com/students",
+  token = "API_TOKEN"
+)
+\dontshow{\}) # examplesIf}
 }

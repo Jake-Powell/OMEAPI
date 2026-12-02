@@ -7,33 +7,43 @@
 cs_schools(token = NULL, id = NA, include = NA, flatten = F, ...)
 }
 \arguments{
-\item{token}{API bearer token.}
+\item{token}{API bearer token used for authentication.}
 
-\item{id}{school ID in CS database. If NA, all schools are pulled.}
+\item{id}{School ID in DOME. If `NA` (default), all schools are queried.}
 
-\item{include}{Character vector or objects to include. Accepted values are: 'class', 'student', 'teacher'.}
+\item{include}{Character vector specifying related objects to include.
+Accepted values are `"class"`, `"student"` and `"teacher"`.}
 
-\item{flatten}{a flag (TRUE/FALSE) for whether we convert to a flat data.frame.}
+\item{flatten}{Logical indicating whether to flatten nested data frames
+and list-columns. Defaults to `FALSE`.}
 
-\item{...}{variables passed to \code{\link[=get_query]{get_query()}}.}
+\item{...}{Additional arguments passed to [get_query()], such as
+`verbose`, `pageSize` and `n`.}
 }
 \value{
-data.frame of pulled information
+A data frame containing the retrieved school information
 }
 \description{
-A functions to query school-related information from the Cohort Studies API.
+Queries school-related information from DOME, with options to include
+associated classes, students and teachers.
 }
 \details{
-Queries /api/Public/schools and /api/Public/schools/\{id\} endpoints.
+Queries the `/api/Public/schools` and `/api/Public/schools/{id}`
+endpoints.
 
-Note that schools are structured such that classes are nested within schools and teachers/students are nested within classes. Therefore, to include "student" and/or "teacher" we must also have "class" as an include parameter.
+Schools are structured such that classes are nested within schools,
+and students and teachers are nested within classes. Therefore,
+to include `"student"` and/or `"teacher"`, `"class"` must also be
+specified in the `include` parameter.
 
-By default the returned data.frame can have nested data.frames (within student, etc). By switching `flatten = T` the returned data frame can be flattened (converted to long format) to remove this nested structure.
+By default, the returned data frame retains this nested structure.
+Setting `flatten = TRUE` removes the nested structure using
+[flatten_df()]. This may increase the number of rows and produce
+multiple student-teacher combinations within each class.
 }
 \examples{
 \dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-# Setup API token
-set_token('ENTER_TOKEN_HERE')
+# The following will work is API token is setup via cs_use_token().
 
 # Query all schools.
 schools = cs_schools()
@@ -46,12 +56,15 @@ schools_with_details = cs_schools(include = c('class', 'student', 'teacher'))
 schools_with_details = cs_schools(include = c('student'))
 
 # Query a single school
-estab_number = schools$establishmentNumber[1] |> as.numeric()
-school = cs_schools(id = estab_number,  include = c('class', 'student', 'teacher'))
+id = schools[[1]][1]
+school = cs_schools(id = id,  include = c('class', 'student', 'teacher'))
 
 # Query a single school where we flattern the student/teacher information.
-school_flat = cs_schools(id = estab_number,
+school_flat = cs_schools(id = id,
   include = c('class', 'student', 'teacher'),
    flatten = T)
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+[get_query()], [flatten_df()], [cs_use_token()]
 }
