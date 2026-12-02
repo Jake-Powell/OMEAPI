@@ -63,6 +63,7 @@ from DOME.</p>
 <span>  schoolIds <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  classIds <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  output_type <span class="op">=</span> <span class="st">"wide"</span>,</span>
+<span>  n <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">F</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -111,6 +112,11 @@ the survey if <code>id</code> is not supplied.</p></dd>
 values are <code>"original"</code>, <code>"long"</code> and <code>"wide"</code> (default).</p></dd>
 
 
+<dt id="arg-n">n<a class="anchor" aria-label="anchor" href="#arg-n"></a></dt>
+<dd><p>Non-negative integer specifying the maximum number of records
+to retrieve. Defaults to <code>0</code>, which retrieves all available records.</p></dd>
+
+
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Logical indicating whether to display a progress bar.
 Defaults to <code>FALSE</code>.</p></dd>
@@ -118,7 +124,7 @@ Defaults to <code>FALSE</code>.</p></dd>
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Additional arguments passed to <code><a href="get_query.html">get_query()</a></code>, such as
-<code>pageSize</code> and <code>n</code>.</p></dd>
+<code>pageSize</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

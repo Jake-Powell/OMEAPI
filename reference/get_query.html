@@ -104,8 +104,9 @@ to retrieve. Defaults to <code>0</code>, which retrieves all available records.<
 <code>pageSize</code> and <code>hasNextPage</code> API parameters and response fields.
 JSON responses are parsed and flattened where possible, with records
 from individual pages combined into a single data frame.</p>
-<p>If <code>n</code> is specified, the page size is adjusted where necessary to
-limit the total number of records retrieved.</p>
+<p>If <code>n</code> is greater than zero, the page size is limited to the smaller
+of <code>pageSize</code> and <code>n</code> and remains consistent across all requests.
+Any excess records retrieved from the final page are removed.</p>
     </div>
 
     <div class="section level2">

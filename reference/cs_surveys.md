@@ -17,6 +17,7 @@ cs_surveys_responses(
   schoolIds = "",
   classIds = "",
   output_type = "wide",
+  n = 0,
   verbose = F,
   ...
 )
@@ -63,6 +64,11 @@ cs_surveys_responses(
   Format of the returned survey responses. Accepted values are
   `"original"`, `"long"` and `"wide"` (default).
 
+- n:
+
+  Non-negative integer specifying the maximum number of records to
+  retrieve. Defaults to `0`, which retrieves all available records.
+
 - verbose:
 
   Logical indicating whether to display a progress bar. Defaults to
@@ -72,7 +78,7 @@ cs_surveys_responses(
 
   Additional arguments passed to
   [`get_query()`](https://jake-powell.github.io/OMEAPI/reference/get_query.md),
-  such as `pageSize` and `n`.
+  such as `pageSize`.
 
 ## Value
 
