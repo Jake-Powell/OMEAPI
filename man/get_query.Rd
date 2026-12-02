@@ -17,18 +17,18 @@ get_query(
 \item{url_path}{Character string specifying the API endpoint URL.}
 
 \item{filter}{Additional query parameters to append to the URL,
-prefixed with `&`. Defaults to an empty string.}
+prefixed with \code{&}. Defaults to an empty string.}
 
 \item{token}{API bearer token used for authentication.}
 
 \item{verbose}{Logical indicating whether to display a progress bar.
-Defaults to `FALSE`.}
+Defaults to \code{FALSE}.}
 
 \item{pageSize}{Positive integer specifying the maximum number of
-records requested per page. Defaults to `1000`.}
+records requested per page. Defaults to \code{1000}.}
 
 \item{n}{Non-negative integer specifying the maximum number of records
-to retrieve. Defaults to `0`, which retrieves all available records.}
+to retrieve. Defaults to \code{0}, which retrieves all available records.}
 }
 \value{
 A data frame containing the retrieved API records.
@@ -38,12 +38,12 @@ Queries an API endpoint using bearer token authentication, automatically
 retrieving and combining paginated responses into a single data frame.
 }
 \details{
-The function handles pagination automatically using the `pageNumber`,
-`pageSize` and `hasNextPage` API parameters and response fields.
+The function handles pagination automatically using the \code{pageNumber},
+\code{pageSize} and \code{hasNextPage} API parameters and response fields.
 JSON responses are parsed and flattened where possible, with records
 from individual pages combined into a single data frame.
 
-If `n` is specified, the page size is adjusted where necessary to
+If \code{n} is specified, the page size is adjusted where necessary to
 limit the total number of records retrieved.
 }
 \examples{

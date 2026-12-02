@@ -173,7 +173,7 @@ cs_url <- function(){
 #' \item cs_school_types(): queries /api/Public/school-types endpoint.
 #' }
 #'
-#' Each function uses \code{\link[=get_query]{get_query()}}  to query specific endpoints.
+#' Each function uses [`get_query()`][get_query]  to query specific endpoints.
 #'
 #' @examplesIf FALSE
 #' # The following will work is API token is setup via cs_use_token().
@@ -375,7 +375,7 @@ cs_schools <- function(token = NULL, id = NA, include = NA, flatten = F, ...){
 #' If the selected survey has no responses, the original data frame
 #' is returned, with a warning if long or wide format was requested.
 #'
-#' @seealso [get_query()], [survey_response_to_wide()], [cs_use_token()]
+#' @seealso [get_query()], [cs_use_token()]
 #'
 #' @examplesIf FALSE
 #' # The following examples assume an API token has been configured

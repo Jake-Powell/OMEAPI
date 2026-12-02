@@ -12,7 +12,7 @@ list-columns.}
 }
 \value{
 A flattened data frame or tibble containing no list-columns,
-  provided all nested elements can be successfully unnested.
+provided all nested elements can be successfully unnested.
 }
 \description{
 Recursively flattens a data frame containing nested list-columns by
@@ -21,12 +21,12 @@ no list-columns remain.
 }
 \details{
 The function identifies list-columns within the supplied data frame
-and processes each using `convert_list_element_to_df()` and
-`tidyr::unnest()`. This process is repeated until all nested
+and processes each using \code{convert_list_element_to_df()} and
+\code{tidyr::unnest()}. This process is repeated until all nested
 list-columns have been flattened.
 
 Column names generated during unnesting are prefixed with the parent
-column name, separated by a double underscore (`__`). Empty list
+column name, separated by a double underscore (\verb{__}). Empty list
 elements are retained, with missing values introduced where required.
 
 Note that unnesting list-columns containing multiple rows may increase
@@ -49,5 +49,5 @@ flatten_df(df)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-[tidyr::unnest()]
+\code{\link[tidyr:unnest]{tidyr::unnest()}}
 }

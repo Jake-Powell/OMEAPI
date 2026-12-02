@@ -9,29 +9,29 @@ cs_parents(token = NULL, id = NA, flatten = F, ...)
 \arguments{
 \item{token}{API bearer token used for authentication.}
 
-\item{id}{Parent ID in DOME. If `NA` (default), all parents are pulled.}
+\item{id}{Parent ID in DOME. If \code{NA} (default), all parents are pulled.}
 
 \item{flatten}{Logical indicating whether to flatten nested data frames
-and list-columns. Defaults to `FALSE`.}
+and list-columns. Defaults to \code{FALSE}.}
 
-\item{...}{Additional arguments passed to [get_query()], such as
-`verbose`, `pageSize` and `n`.}
+\item{...}{Additional arguments passed to \code{\link[=get_query]{get_query()}}, such as
+\code{verbose}, \code{pageSize} and \code{n}.}
 }
 \value{
 A data frame containing the retrieved parent information,
-  which may contain nested data frames and list-columns if
-  `flatten = FALSE`.
+which may contain nested data frames and list-columns if
+\code{flatten = FALSE}.
 }
 \description{
 Queries parent-related information from DOME.
 }
 \details{
-Queries the `/api/Public/parents` and `/api/Public/parents/{id}`
+Queries the \verb{/api/Public/parents} and \verb{/api/Public/parents/\{id\}}
 endpoints.
 
 By default, the returned data frame retains the nested structure
-of the data returned from the API. Setting `flatten = TRUE` removes
-this nested structure using [flatten_df()], which may increase the
+of the data returned from the API. Setting \code{flatten = TRUE} removes
+this nested structure using \code{\link[=flatten_df]{flatten_df()}}, which may increase the
 number of rows in the returned data frame.
 }
 \examples{
@@ -57,5 +57,5 @@ parents = cs_parents(n = 100, verbose = TRUE)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-[get_query()], [flatten_df()], [cs_use_token()]
+\code{\link[=get_query]{get_query()}}, \code{\link[=flatten_df]{flatten_df()}}, \code{\link[=cs_use_token]{cs_use_token()}}
 }

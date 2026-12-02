@@ -9,16 +9,16 @@ cs_schools(token = NULL, id = NA, include = NA, flatten = F, ...)
 \arguments{
 \item{token}{API bearer token used for authentication.}
 
-\item{id}{School ID in DOME. If `NA` (default), all schools are queried.}
+\item{id}{School ID in DOME. If \code{NA} (default), all schools are queried.}
 
 \item{include}{Character vector specifying related objects to include.
-Accepted values are `"class"`, `"student"` and `"teacher"`.}
+Accepted values are \code{"class"}, \code{"student"} and \code{"teacher"}.}
 
 \item{flatten}{Logical indicating whether to flatten nested data frames
-and list-columns. Defaults to `FALSE`.}
+and list-columns. Defaults to \code{FALSE}.}
 
-\item{...}{Additional arguments passed to [get_query()], such as
-`verbose`, `pageSize` and `n`.}
+\item{...}{Additional arguments passed to \code{\link[=get_query]{get_query()}}, such as
+\code{verbose}, \code{pageSize} and \code{n}.}
 }
 \value{
 A data frame containing the retrieved school information
@@ -28,17 +28,17 @@ Queries school-related information from DOME, with options to include
 associated classes, students and teachers.
 }
 \details{
-Queries the `/api/Public/schools` and `/api/Public/schools/{id}`
+Queries the \verb{/api/Public/schools} and \verb{/api/Public/schools/\{id\}}
 endpoints.
 
 Schools are structured such that classes are nested within schools,
 and students and teachers are nested within classes. Therefore,
-to include `"student"` and/or `"teacher"`, `"class"` must also be
-specified in the `include` parameter.
+to include \code{"student"} and/or \code{"teacher"}, \code{"class"} must also be
+specified in the \code{include} parameter.
 
 By default, the returned data frame retains this nested structure.
-Setting `flatten = TRUE` removes the nested structure using
-[flatten_df()]. This may increase the number of rows and produce
+Setting \code{flatten = TRUE} removes the nested structure using
+\code{\link[=flatten_df]{flatten_df()}}. This may increase the number of rows and produce
 multiple student-teacher combinations within each class.
 }
 \examples{
@@ -66,5 +66,5 @@ school_flat = cs_schools(id = id,
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-[get_query()], [flatten_df()], [cs_use_token()]
+\code{\link[=get_query]{get_query()}}, \code{\link[=flatten_df]{flatten_df()}}, \code{\link[=cs_use_token]{cs_use_token()}}
 }
