@@ -80,34 +80,674 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Jake-Powell/OMEAPI" class="external-link">OMEAPI</a></span><span class="op">)</span></span></code></pre></div>
 <p><strong>This article explains how to use the OMEAPI R package to
-connect to and pull from DOME.</strong></p>
+connect to and pull data from DOME.</strong></p>
+<p>The OMEAPI package provides an interface between R and the Data
+Platform for the Observatory for Mathematical Education (DOME). The
+package covers all DOME API endpoints and handles the underlying data
+requests for you.</p>
 <hr>
 <div class="section level2">
 <h2 id="authentication">Authentication<a class="anchor" aria-label="anchor" href="#authentication"></a>
 </h2>
-<p>DOME requires you to get your own API token, an alphanumeric string
-that you need to send in every request. The cs_use_token() function in
-the package can walk you through getting your own key and storing it
-locally. Once you store this key, the functions in OMEAPI will always
-default to using this key.</p>
+<p>DOME requires you to have your own API token which gives access to
+data, it is basically a key that allows you to get data from DOME.</p>
+<p>The <code><a href="../reference/cs_use_token.html">cs_use_token()</a></code> function within the package can walk
+you through obtaining your own token and storing it locally.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">OMEAPI</span><span class="fu">::</span><span class="fu"><a href="../reference/cs_use_token.html">cs_use_token</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>Keep this key private. You can pass the key in to each function via
-the key parameter, but it’s better to store the key as a environment
-variable (OME_CS_TOKEN).</p>
+<p>Once you have stored your token, the functions within OMEAPI will
+default to using this token, so you shouldn’t need to think about it
+again (at least until it expires).</p>
+<p>You can pass your token directly to each function via the token
+parameter, as shown below. However, it is generally easier (and better
+practice) to configure your token once using
+<code><a href="../reference/cs_use_token.html">cs_use_token()</a></code>.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Not recommended for day-to-day use</span></span>
+<span><span class="va">schools</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_schools.html">cs_schools</a></span><span class="op">(</span>token <span class="op">=</span> <span class="st">"ENTER_TOKEN_HERE"</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Keep your token private.</strong> In particular, please don’t
+commit it to GitHub, include it in shared R scripts or send it around in
+emails. It is your token for a reason.</p>
 <hr>
 </div>
 <div class="section level2">
 <h2 id="overview-of-available-features">Overview of available features<a class="anchor" aria-label="anchor" href="#overview-of-available-features"></a>
 </h2>
+<p>The functions within OMEAPI broadly fall into three groups:</p>
 <ul>
-<li>Query survey information (e.g., cs_surveys() and
-cs_surveys_responses())</li>
-<li>Query school (class, pupil, teacher, parent) information (e.g.,
-cs_schools())</li>
-<li>Query meta-information (e.g., cs_school_types(), cs_person_types(),
-cs_response_value_groups(), cs_response_types(), etc)</li>
+<li>Query survey information and survey responses
+(e.g. <code><a href="../reference/cs_surveys.html">cs_surveys()</a></code> and
+<code><a href="../reference/cs_surveys.html">cs_surveys_responses()</a></code>).</li>
+<li>Query information on schools, classes, students, teachers and
+parents (e.g. <code><a href="../reference/cs_schools.html">cs_schools()</a></code> and
+<code><a href="../reference/cs_parents.html">cs_parents()</a></code>).</li>
+<li>Query meta-information held within DOME
+(e.g. <code><a href="../reference/cs_academic_years.html">cs_school_types()</a></code>, <code><a href="../reference/cs_academic_years.html">cs_cohorts()</a></code> and
+<code><a href="../reference/cs_academic_years.html">cs_response_value_groups()</a></code>).</li>
 </ul>
+<p>A full list of available functions can be found in the <a href="../reference/index.html">function reference</a>.</p>
+<hr>
+</div>
+<div class="section level2">
+<h2 id="querying-school-information">Querying school information<a class="anchor" aria-label="anchor" href="#querying-school-information"></a>
+</h2>
+<div class="section level3">
+<h3 id="getting-school-information">Getting school information<a class="anchor" aria-label="anchor" href="#getting-school-information"></a>
+</h3>
+<p>The <code><a href="../reference/cs_schools.html">cs_schools()</a></code> function is used to retrieve
+information on schools held within DOME.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Get all schools</span></span>
+<span><span class="va">schools</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_schools.html">cs_schools</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>If you are only interested in a particular school, you can pass its
+establishment Identifier (<code>EST_ID</code>) to the function.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Get information on school 001</span></span>
+<span><span class="va">school</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_schools.html">cs_schools</a></span><span class="op">(</span>id <span class="op">=</span> <span class="st">"001"</span><span class="op">)</span></span></code></pre></div>
+<p>Note that establishment IDs should be treated as character strings
+rather than numeric values to preserve leading zeros, otherwise the
+function may fail.</p>
+</div>
+<div class="section level3">
+<h3 id="getting-class-student-parent-and-teacher-information">Getting class, student, parent and teacher information<a class="anchor" aria-label="anchor" href="#getting-class-student-parent-and-teacher-information"></a>
+</h3>
+<p>By default, <code><a href="../reference/cs_schools.html">cs_schools()</a></code> only returns school-level
+information. If you want information on the classes, students, parents
+and/or teachers associated with a school, you can use the
+<code>include</code> parameter.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Get schools and their associated classes</span></span>
+<span><span class="va">schools</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_schools.html">cs_schools</a></span><span class="op">(</span>include <span class="op">=</span> <span class="st">"class"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Get schools, classes, students and their associated parents</span></span>
+<span><span class="va">schools</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_schools.html">cs_schools</a></span><span class="op">(</span>include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"class"</span>, <span class="st">"student"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Get schools, classes and teachers</span></span>
+<span><span class="va">schools</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_schools.html">cs_schools</a></span><span class="op">(</span>include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"class"</span>, <span class="st">"teacher"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Get everything associated with schools</span></span>
+<span><span class="va">schools</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_schools.html">cs_schools</a></span><span class="op">(</span></span>
+<span>  include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"class"</span>, <span class="st">"student"</span>, <span class="st">"teacher"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>It is worth understanding how this information is structured within
+DOME:</p>
+<pre><code>School
+  |
+  +-- Class
+        |
+        +-- Students
+        |     |
+        |     +-- Parents
+        |
+        +-- Teachers</code></pre>
+<p>Classes are nested within schools, students and teachers are nested
+within classes, and parents are nested within students.</p>
+<p>Therefore, if you want student or teacher information, you must also
+include <code>"class"</code>. Asking DOME for students without their
+associated classes won’t provide much.</p>
+<p>Parent information is automatically included when requesting student
+information, so there is no need to specify parents within the
+<code>include</code> parameter.</p>
+<p>Note that not all parents within DOME are linked to a student or
+school. If you want to retrieve information on all parents, rather than
+just those associated with students within schools, you will need to use
+<code><a href="../reference/cs_parents.html">cs_parents()</a></code>.</p>
+</div>
+<div class="section level3">
+<h3 id="dealing-with-nested-data">Dealing with nested data<a class="anchor" aria-label="anchor" href="#dealing-with-nested-data"></a>
+</h3>
+<p>If you have pulled school information with associated classes,
+students or teachers, you may notice that some columns contain data
+frames rather than individual values.</p>
+<p>This is because the returned data retains the nested structure of the
+information within DOME.</p>
+<p>Whilst this structure is useful for storing related information, it
+isn’t necessarily the most convenient structure for exploration or
+analysis.</p>
+<p>To remove the nested structure, you can set
+<code>flatten = TRUE</code>.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Get a flat data frame of students and their associated classes</span></span>
+<span><span class="va">students</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_schools.html">cs_schools</a></span><span class="op">(</span></span>
+<span>  include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"class"</span>, <span class="st">"student"</span><span class="op">)</span>,</span>
+<span>  flatten <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Alternatively, if you have already pulled the data, you can flatten
+it afterwards using <code><a href="../reference/flatten_df.html">flatten_df()</a></code>.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">schools</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_schools.html">cs_schools</a></span><span class="op">(</span></span>
+<span>  include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"class"</span>, <span class="st">"student"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">students</span> <span class="op">=</span> <span class="fu"><a href="../reference/flatten_df.html">flatten_df</a></span><span class="op">(</span><span class="va">schools</span><span class="op">)</span></span></code></pre></div>
+<p>Column names generated when flattening the data are prefixed with the
+name of their parent column, separated by <code>__</code>. This helps
+distinguish between columns that originally had the same name but came
+from different parts of the nested data.</p>
+<div class="section level4">
+<h4 id="a-note-on-flattening-students-and-teachers">A note on flattening students and teachers<a class="anchor" aria-label="anchor" href="#a-note-on-flattening-students-and-teachers"></a>
+</h4>
+<p>If you include both students and teachers and flatten the returned
+data, you may end up with more rows than you were expecting.</p>
+<p>For example, a class with 30 students and two teachers will produce
+60 rows when both are flattened. Each student will be associated with
+each teacher within that class.</p>
+<hr>
+</div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="querying-parent-information">Querying parent information<a class="anchor" aria-label="anchor" href="#querying-parent-information"></a>
+</h2>
+<p>Information on parents held within DOME can be retrieved using
+<code><a href="../reference/cs_parents.html">cs_parents()</a></code>, Unlike <code><a href="../reference/cs_schools.html">cs_schools()</a></code>, this also
+includes parents who are not linked to a student or school within
+DOME.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Get all parents</span></span>
+<span><span class="va">parents</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_parents.html">cs_parents</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Get a flat data frame of parent information</span></span>
+<span><span class="va">parents_flat</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_parents.html">cs_parents</a></span><span class="op">(</span>flatten <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>As with <code><a href="../reference/cs_schools.html">cs_schools()</a></code>, you can retrieve information for a
+particular parent by supplying their ID.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">parent</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_parents.html">cs_parents</a></span><span class="op">(</span>id <span class="op">=</span> <span class="st">"PARENT_ID"</span><span class="op">)</span></span></code></pre></div>
+<p>The <code>flatten</code> parameter works in the same way as it does
+for <code><a href="../reference/cs_schools.html">cs_schools()</a></code>.</p>
+<hr>
+</div>
+<div class="section level2">
+<h2 id="querying-survey-information">Querying survey information<a class="anchor" aria-label="anchor" href="#querying-survey-information"></a>
+</h2>
+<div class="section level3">
+<h3 id="finding-a-survey">Finding a survey<a class="anchor" aria-label="anchor" href="#finding-a-survey"></a>
+</h3>
+<p>Before pulling survey responses, you will generally need to identify
+which survey you are interested in.</p>
+<p>The <code><a href="../reference/cs_surveys.html">cs_surveys()</a></code> function returns information on the
+surveys held within DOME.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Get all surveys</span></span>
+<span><span class="va">surveys</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># View survey IDs and names</span></span>
+<span><span class="va">surveys</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"name"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<p>You can also retrieve information on an individual survey using its
+survey ID.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">survey</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys</a></span><span class="op">(</span>id <span class="op">=</span> <span class="va">surveys</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<p>If you are only interested in surveys associated with a particular
+cohort, you can use the <code>cohortId</code> parameter to filter by
+cohort.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">surveys</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys</a></span><span class="op">(</span>cohortId <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<p>If you don’t know the cohort ID, you can find this using
+<code><a href="../reference/cs_academic_years.html">cs_cohorts()</a></code>.</p>
+</div>
+<div class="section level3">
+<h3 id="pulling-survey-responses">Pulling survey responses<a class="anchor" aria-label="anchor" href="#pulling-survey-responses"></a>
+</h3>
+<p>Once you have identified the survey you are interested in, you can
+retrieve its responses using <code><a href="../reference/cs_surveys.html">cs_surveys_responses()</a></code>.</p>
+<p>You can identify the survey using either its ID or its name.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Pull survey responses using the survey ID</span></span>
+<span><span class="va">responses</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys_responses</a></span><span class="op">(</span></span>
+<span>  id <span class="op">=</span> <span class="va">surveys</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Pull survey responses using the survey name</span></span>
+<span><span class="va">responses</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys_responses</a></span><span class="op">(</span></span>
+<span>  name <span class="op">=</span> <span class="va">surveys</span><span class="op">$</span><span class="va">name</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Survey names are matched without considering capitalisation.</p>
+<p>If both <code>id</code> and <code>name</code> are supplied, the ID
+takes precedence.</p>
+</div>
+<div class="section level3">
+<h3 id="filtering-survey-responses">Filtering survey responses<a class="anchor" aria-label="anchor" href="#filtering-survey-responses"></a>
+</h3>
+<p>You don’t necessarily need to pull every response to a survey.</p>
+<p>The <code><a href="../reference/cs_surveys.html">cs_surveys_responses()</a></code> function allows you to filter
+responses using the following parameters:</p>
+<table class="table">
+<thead><tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>respondentIds</code></td>
+<td>IDs of particular respondents</td>
+</tr>
+<tr class="even">
+<td><code>teacherIds</code></td>
+<td>IDs of particular teachers</td>
+</tr>
+<tr class="odd">
+<td><code>schoolIds</code></td>
+<td>IDs of particular schools</td>
+</tr>
+<tr class="even">
+<td><code>classIds</code></td>
+<td>IDs of particular classes</td>
+</tr>
+</tbody>
+</table>
+<p>You can supply either a single ID or a vector of IDs.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Pull survey responses for a particular school</span></span>
+<span><span class="va">responses</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys_responses</a></span><span class="op">(</span></span>
+<span>  id <span class="op">=</span> <span class="va">surveys</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  schoolIds <span class="op">=</span> <span class="st">"001"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Pull survey responses for several schools</span></span>
+<span><span class="va">responses</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys_responses</a></span><span class="op">(</span></span>
+<span>  id <span class="op">=</span> <span class="va">surveys</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  schoolIds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"001"</span>, <span class="st">"002"</span>, <span class="st">"003"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Where possible, it is better to filter the data when making the
+request rather than pulling everything from DOME and filtering it
+afterwards.</p>
+<p>There is little point in pulling several thousand records if you are
+only interested in ten of them.</p>
+</div>
+<div class="section level3">
+<h3 id="survey-response-formats">Survey response formats<a class="anchor" aria-label="anchor" href="#survey-response-formats"></a>
+</h3>
+<p>Survey responses can be returned in three different formats using the
+<code>output_type</code> parameter:</p>
+<ul>
+<li>
+<code>"original"</code>: The original nested structure of the data
+returned from DOME.</li>
+<li>
+<code>"long"</code>: Each row represents a response to an individual
+question.</li>
+<li>
+<code>"wide"</code>: Each row represents a person’s response, with
+each question as a separate column.</li>
+</ul>
+<p>By default, responses are returned in wide format, as this is likely
+to be the most useful format for most users.</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Original format</span></span>
+<span><span class="va">responses_original</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys_responses</a></span><span class="op">(</span></span>
+<span>  id <span class="op">=</span> <span class="va">surveys</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  output_type <span class="op">=</span> <span class="st">"original"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Long format</span></span>
+<span><span class="va">responses_long</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys_responses</a></span><span class="op">(</span></span>
+<span>  id <span class="op">=</span> <span class="va">surveys</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  output_type <span class="op">=</span> <span class="st">"long"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Wide format</span></span>
+<span><span class="va">responses_wide</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys_responses</a></span><span class="op">(</span></span>
+<span>  id <span class="op">=</span> <span class="va">surveys</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  output_type <span class="op">=</span> <span class="st">"wide"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>To illustrate the difference, consider two respondents answering
+three questions.</p>
+<div class="section level4">
+<h4 id="long-format">Long format<a class="anchor" aria-label="anchor" href="#long-format"></a>
+</h4>
+<table class="table">
+<thead><tr class="header">
+<th>Respondent</th>
+<th>Question</th>
+<th>Response</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>P001</td>
+<td>Is Jake wonderful?</td>
+<td>Agree</td>
+</tr>
+<tr class="even">
+<td>P001</td>
+<td>Is Jake someone we’d like to go to the pub with?</td>
+<td>Disagree</td>
+</tr>
+<tr class="odd">
+<td>P001</td>
+<td>Is Jake’s real first name Jacob?</td>
+<td>Agree</td>
+</tr>
+<tr class="even">
+<td>P002</td>
+<td>Is Jake wonderful?</td>
+<td>Agree</td>
+</tr>
+<tr class="odd">
+<td>P002</td>
+<td>Is Jake someone we’d like to go to the pub with?</td>
+<td>Agree</td>
+</tr>
+<tr class="even">
+<td>P002</td>
+<td>QIs Jake’s real first name Jacob?</td>
+<td>Disagree</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level4">
+<h4 id="wide-format">Wide format<a class="anchor" aria-label="anchor" href="#wide-format"></a>
+</h4>
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="50%">
+<col width="16%">
+<col width="16%">
+<col width="16%">
+</colgroup>
+<thead><tr class="header">
+<th>Respondent</th>
+<th>Is Jake wonderful?</th>
+<th>Is Jake someone we’d like to go to the pub with?</th>
+<th>Is Jake’s real first name Jacob?</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>P001</td>
+<td>Agree</td>
+<td>Disagree</td>
+<td>Agree</td>
+</tr>
+<tr class="even">
+<td>P002</td>
+<td>Agree</td>
+<td>Agree</td>
+<td>Disagree</td>
+</tr>
+</tbody>
+</table>
+<p>Both contain the same information, just structured differently.</p>
+<p>Long format is generally useful when working across questions,
+whereas wide format is generally useful when working across individuals
+or looking at relationships between responses to different
+questions.</p>
+<hr>
+</div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="querying-meta-information">Querying meta-information<a class="anchor" aria-label="anchor" href="#querying-meta-information"></a>
+</h2>
+<p>Alongside information on schools and surveys, DOME holds a number of
+other pieces of information that are used to describe or categorise the
+data.</p>
+<p>These can be queried using the following functions:</p>
+<table class="table">
+<colgroup>
+<col width="31%">
+<col width="68%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>Information returned</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code><a href="../reference/cs_academic_years.html">cs_cohorts()</a></code></td>
+<td>Cohorts</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/cs_academic_years.html">cs_academic_years()</a></code></td>
+<td>Academic years</td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/cs_academic_years.html">cs_school_years()</a></code></td>
+<td>School years</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/cs_academic_years.html">cs_school_types()</a></code></td>
+<td>School types</td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/cs_academic_years.html">cs_person_types()</a></code></td>
+<td>Person types</td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/cs_academic_years.html">cs_response_types()</a></code></td>
+<td>Survey response types (defunct)</td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/cs_academic_years.html">cs_response_value_groups()</a></code></td>
+<td>Survey response value groups (defunct)</td>
+</tr>
+</tbody>
+</table>
+<p>Each of these functions can be called without supplying any
+additional parameters.</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cohorts</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_academic_years.html">cs_cohorts</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">academic_years</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_academic_years.html">cs_academic_years</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">school_years</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_academic_years.html">cs_school_years</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">school_types</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_academic_years.html">cs_school_types</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">person_types</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_academic_years.html">cs_person_types</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">response_types</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_academic_years.html">cs_response_types</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">response_value_groups</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_academic_years.html">cs_response_value_groups</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>These functions are might be useful when trying to work out what a
+particular ID actually corresponds to.</p>
+<hr>
+</div>
+<div class="section level2">
+<h2 id="pulling-larger-amounts-of-data">Pulling larger amounts of data<a class="anchor" aria-label="anchor" href="#pulling-larger-amounts-of-data"></a>
+</h2>
+<div class="section level3">
+<h3 id="pagination">Pagination<a class="anchor" aria-label="anchor" href="#pagination"></a>
+</h3>
+<p>When querying DOME, data may be returned across multiple pages rather
+than in a single response.</p>
+<p>For example, if you request 5,000 records and DOME returns 1,000
+records per request, five requests will need to be made to retrieve all
+the data.</p>
+<p>OMEAPI handles this process (known as pagination) automatically and
+combines the responses into a single data frame.</p>
+<p>In most cases, you don’t need to worry about this.</p>
+<p>For functions such as <code><a href="../reference/cs_schools.html">cs_schools()</a></code>,
+<code><a href="../reference/cs_parents.html">cs_parents()</a></code> and <code><a href="../reference/cs_surveys.html">cs_surveys_responses()</a></code>, you
+can control the number of records requested per page using the
+<code>pageSize</code> parameter, which defaults to 1,000.</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Request up to 2,000 records per page</span></span>
+<span><span class="va">schools</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_schools.html">cs_schools</a></span><span class="op">(</span>pageSize <span class="op">=</span> <span class="fl">2000</span><span class="op">)</span></span></code></pre></div>
+<p>Increasing the page size may reduce the number of requests that need
+to be made, but it doesn’t necessarily mean the data will be retrieved
+more quickly.</p>
+</div>
+<div class="section level3">
+<h3 id="limiting-the-number-of-records">Limiting the number of records<a class="anchor" aria-label="anchor" href="#limiting-the-number-of-records"></a>
+</h3>
+<p>If you are exploring the data or developing some code, you probably
+don’t need to pull the entire data set every time (this may be time
+consuming).</p>
+<p>The <code>n</code> parameter allows you to limit the number of
+records returned by OMEAPI without having to pull the entire
+dataset.</p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Pull a maximum of 100 school records</span></span>
+<span><span class="va">schools</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_schools.html">cs_schools</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Pull a maximum of 100 parent records</span></span>
+<span><span class="va">parents</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_parents.html">cs_parents</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Pull a maximum of 100 survey response records</span></span>
+<span><span class="va">responses</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys_responses</a></span><span class="op">(</span></span>
+<span>  id <span class="op">=</span> <span class="va">surveys</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  n <span class="op">=</span> <span class="fl">100</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Note that <code>n</code> limits the number of records retrieved from
+the API, rather than the number of rows in the final data frame.</p>
+<p>If the data are subsequently flattened or converted to long format,
+the resulting data frame may contain more than <code>n</code> rows.</p>
+<p>Also, the records returned are not a random sample of the data. They
+are simply the first <code>n</code> records returned by DOME.</p>
+</div>
+<div class="section level3">
+<h3 id="progress-reporting">Progress reporting<a class="anchor" aria-label="anchor" href="#progress-reporting"></a>
+</h3>
+<p>If you are pulling a large amount of data, you may find yourself
+wondering whether R is actually doing anything.</p>
+<p>Setting <code>verbose = TRUE</code> displays a progress bar whilst
+the data are being retrieved.</p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">schools</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_schools.html">cs_schools</a></span><span class="op">(</span></span>
+<span>  include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"class"</span>, <span class="st">"student"</span><span class="op">)</span>,</span>
+<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>For example, when pulling survey responses:</p>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">responses</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys_responses</a></span><span class="op">(</span></span>
+<span>  id <span class="op">=</span> <span class="va">surveys</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>This is particularly useful when retrieving data from larger surveys.
+Note that the progress bar only updates once a page of data has been
+retrieved. The larger the <code>pageSize</code>, the longer you may have
+to wait between updates. So, just because the progress bar hasn’t moved
+for a while doesn’t mean you need to aggressively restart/terminate
+R.</p>
+<hr>
+</div>
+</div>
+<div class="section level2">
+<h2 id="working-with-data-from-dome">Working with data from DOME<a class="anchor" aria-label="anchor" href="#working-with-data-from-dome"></a>
+</h2>
+<p>A typical workflow might involve pulling information on survey
+responses and either analysing individual surveys or joining them
+together.</p>
+<p>For example, you may be interested in linking students’ responses to
+a survey with their teachers’ responses to a pedagogy survey.</p>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Find the survey we are interested in</span></span>
+<span><span class="va">surveys</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Get survey responses for the first survey, assume student survey</span></span>
+<span><span class="va">survey_1</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys_responses</a></span><span class="op">(</span></span>
+<span>  id <span class="op">=</span> <span class="va">surveys</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Get survey responses for the second survey, assume pedagogy</span></span>
+<span><span class="va">survey_2</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_surveys.html">cs_surveys_responses</a></span><span class="op">(</span></span>
+<span>  id <span class="op">=</span> <span class="va">surveys</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Join the pedagogy and student surveys.</span></span>
+<span><span class="va">responses</span> <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span></span>
+<span>  <span class="va">survey_1</span>,</span>
+<span>  <span class="va">survey_2</span>,</span>
+<span>  by <span class="op">=</span> <span class="st">"CLASS_ID"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>This assumes that the student survey and pedagogy survey both contain
+<code>CLASS_ID</code>, allowing us to link responses at the class level.
+Depending on the surveys you want to join, it may be possible to join
+them directly (as in the example above), or you may need to obtain
+additional linking information using <code><a href="../reference/cs_schools.html">cs_schools()</a></code>.</p>
+<p>It is worth considering what each row represents in the two data
+frames before joining them together. For example, if multiple teachers
+have completed a pedagogy survey for the same class, joining the data in
+this way may result in multiple rows per student.</p>
+<p>Depending on what you are interested in analysing, you may need to do
+some additional processing before joining the data. As with flattening
+data, more rows doesn’t necessarily mean more students.</p>
+<p>The identifier you use to link data will depend on the level at which
+you want to link the information.</p>
+<table class="table">
+<thead><tr class="header">
+<th>Identifier</th>
+<th>Level at which data can be linked</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>OME_ID</code></td>
+<td>Individual</td>
+</tr>
+<tr class="even">
+<td><code>CLASS_ID</code></td>
+<td>Class</td>
+</tr>
+<tr class="odd">
+<td><code>EST_ID</code></td>
+<td>Establishment</td>
+</tr>
+</tbody>
+</table>
+<p>Note that these identifiers may not be available in every survey, as
+different surveys are targeting different groups.</p>
+<p>OMEAPI is primarily concerned with getting the data out of DOME and
+into R in a useful format. What you do with the data afterwards is
+largely up to you.</p>
+<p>It is, however, sensible to only request data from DOME that are
+relevant to your current project. Just because you can pull everything
+from DOME doesn’t mean you should.</p>
+<hr>
+</div>
+<div class="section level2">
+<h2 id="saving-data-for-later-use">Saving data for later use<a class="anchor" aria-label="anchor" href="#saving-data-for-later-use"></a>
+</h2>
+<p>If you are developing some analysis using data from DOME, you
+probably don’t need to pull the same data every time you run your script
+- this will be time consuming as well as annoying.</p>
+<p>Where appropriate, you can save the data as an RDS file and load it
+again when needed.</p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Pull data from DOME</span></span>
+<span><span class="va">schools</span> <span class="op">=</span> <span class="fu"><a href="../reference/cs_schools.html">cs_schools</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Save the data</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS</a></span><span class="op">(</span><span class="va">schools</span>, <span class="st">"schools.rds"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Load the data at a later date</span></span>
+<span><span class="va">schools</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">readRDS</a></span><span class="op">(</span><span class="st">"schools.rds"</span><span class="op">)</span></span></code></pre></div>
+<p>Using an RDS file rather than a CSV file allows you to retain the
+original structure of the data, including any nested data frames.</p>
+<p>Do bear in mind that the data you have saved won’t magically update
+when changes are made within DOME - such as withdrawn students. If you
+need the latest data, you will need to pull it again.</p>
+<p>Any data saved locally should be stored in an appropriate location
+and in accordance with the relevant data management procedures.</p>
+<hr>
+</div>
+<div class="section level2">
+<h2 id="troubleshooting">Troubleshooting<a class="anchor" aria-label="anchor" href="#troubleshooting"></a>
+</h2>
+<p>There are a few things worth checking if you encounter an error when
+using OMEAPI:</p>
+<ul>
+<li>Have you configured your API token using
+<code><a href="../reference/cs_use_token.html">cs_use_token()</a></code>?</li>
+<li>Is your API token still valid?</li>
+<li>Do you have permission to access the information you are
+requesting?</li>
+<li>Have you supplied the correct survey, school or other ID?</li>
+<li>Are you using the latest version of OMEAPI?</li>
+</ul>
+<p>You can check which version of the package you are using with:</p>
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"OMEAPI"</span><span class="op">)</span></span></code></pre></div>
+<p>To install the latest version of the package from GitHub:</p>
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"Jake-Powell/OMEAPI"</span><span class="op">)</span></span></code></pre></div>
+<p>If you are still having issues, please get in touch.</p>
+<p>It is generally helpful if you can provide the function you were
+running, the parameters you supplied and the error message you
+received.</p>
+<p>Please don’t include your API token or any personal data retrieved
+from DOME when reporting an issue.</p>
+<hr>
+</div>
+<div class="section level2">
+<h2 id="further-information">Further information<a class="anchor" aria-label="anchor" href="#further-information"></a>
+</h2>
+<p>Further information on each function, including its available
+parameters and examples, can be found in the <a href="../reference/index.html">function reference</a>.</p>
+<p>For queries relating to DOME or access to the API, please contact <a href="mailto:mathsobservatory@nottingham.ac.uk" class="email">mathsobservatory@nottingham.ac.uk</a>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
