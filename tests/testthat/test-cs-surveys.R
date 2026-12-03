@@ -268,7 +268,7 @@ testthat::test_that("cs_surveys_responses passes additional query arguments", {
 
 testthat::test_that("cs_surveys_responses handles all output formats", {
   df <- data.frame(
-    respondent.PERSON_ID = c("P001", "P002")
+    respondent.OME_ID = c("P001", "P002")
   )
 
   df$responses <- list(
@@ -316,10 +316,10 @@ testthat::test_that("cs_surveys_responses handles all output formats", {
   testthat::expect_equal(nrow(wide), 2)
   testthat::expect_equal(
     names(wide),
-    c("respondent.id", "Q1", "Q2")
+    c("OME_ID", "Q1", "Q2")
   )
 
-  testthat::expect_equal(wide$respondent.id, c("P001", "P002"))
+  testthat::expect_equal(wide$OME_ID, c("P001", "P002"))
   testthat::expect_equal(wide$Q1, c(4, 3))
   testthat::expect_equal(wide$Q2, c(5, 4))
 })

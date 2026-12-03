@@ -103,7 +103,7 @@ testthat::test_that("DOME individual survey endpoint is accessible", {
 testthat::test_that("DOME survey responses endpoint is accessible", {
   token <- get_test_dome_token()
 
-  survey_id <- Sys.getenv("DOME_TEST_SURVEY_ID")
+  survey_id <- Sys.getenv("DOME_TEST_SURVEY_ID") |> as.numeric()
 
   if (!nzchar(survey_id)) {
     testthat::skip("DOME_TEST_SURVEY_ID has not been configured")
@@ -111,7 +111,7 @@ testthat::test_that("DOME survey responses endpoint is accessible", {
 
   result <- cs_surveys_responses(
     token = token,
-    id = as.numeric(survey_id),
+    id = survey_id,
     output_type = "original",
     n = 5
   )

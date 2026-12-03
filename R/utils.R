@@ -107,17 +107,21 @@ survey_response_to_wide <- function(survey){
   survey$answer = answer
 
   questions = survey$responses__question.value |> unique()
-  students = survey$respondent.PERSON_ID |> unique()
+  students = survey$respondent.OME_ID |> unique()
   answers = lapply(questions, function(q){
     survey_part = survey[survey$responses__question.value == q,]
-    survey_part$answer[match(students, survey_part$respondent.PERSON_ID)]
+    survey_part$answer[match(students, survey_part$respondent.OME_ID)]
   }) |> data.frame()
   names(answers) = questions
-  out = data.frame(respondent.id = students)
-  respondent_index = match(students, survey$respondent.PERSON_ID)
+  out = data.frame(OME_ID = students)
+  respondent_index = match(students, survey$respondent.OME_ID)
   if('respondent.class.CLASS_ID' %in% names(survey)) out$CLASS_ID = survey$respondent.class.CLASS_ID[respondent_index]
   if('respondent.class.EST_ID' %in% names(survey)) out$EST_ID = survey$respondent.class.EST_ID[respondent_index]
   if('respondent.EST_ID' %in% names(survey)) out$EST_ID = survey$respondent.EST_ID[respondent_index]
+  if("respondent.class.teacherIds" %in% names(survey)){
+    teachers = survey$respondent.class.teacherIds[respondent_index]
+    out$OME_ID_TEACHER = teachers |> lapply(function(x){paste0(x, collapse = ', ')}) |> unlist()
+    }
 
   if(('EST_ID' %in% names(answers)) & ('EST_ID' %in% names(out))) answers$EST_ID = NULL # (tad o risky)
   out = data.frame(out, answers)
